@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Real-time face emotion recognition using AI. Detect emotions like Happy, Sad, Angry, Surprise and more from your webcam feed.">
+  <title>Face Emotion Recognition — Real-Time AI Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Face Emotion <span class="gradient-text">Recognition</span></h1>
+      <p class="tagline">Real-time AI-powered emotion detection from your webcam</p>
+    </header>
+    
+    <main class="app-grid">
+      <!-- Video Section -->
+      <section class="video-section glass-card" id="videoSection">
+        <div class="video-container">
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div class="video-placeholder" id="placeholder">
+            <div class="placeholder-icon">📷</div>
+            <p>Click "Start Camera" to begin</p>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="startBtn" class="btn btn-start">
+            <span class="btn-icon">▶</span> Start Camera
+          </button>
+          <button id="stopBtn" class="btn btn-stop" disabled>
+            <span class="btn-icon">⏹</span> Stop Camera
+          </button>
+        </div>
+      </section>
+      
+      <!-- Results Section -->
+      <section class="results-section glass-card" id="resultsSection">
+        <div class="status-bar">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-text" id="statusText">Waiting for camera...</span>
+        </div>
+        
+        <div class="current-emotion" id="currentEmotion">
+          <span class="emotion-emoji" id="emotionEmoji">🎭</span>
+          <span class="emotion-label" id="emotionLabel">—</span>
+          <span class="emotion-confidence" id="emotionConfidence"></span>
+        </div>
+        
+        <div class="emotion-bars" id="emotionBars">
+          <!-- One bar for each emotion -->
+          <div class="emotion-bar-item" data-emotion="Angry">
+            <div class="bar-header">
+              <span class="bar-emoji">😠</span>
+              <span class="bar-label">Angry</span>
+              <span class="bar-value" id="bar-value-Angry">0%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-angry" id="bar-fill-Angry" style="width: 0%"></div></div>
+          </div>
+          <div class="emotion-bar-item" data-emotion="Disgust">
+            <div class="bar-header">
+              <span class="bar-emoji">🤢</span>
+              <span class="bar-label">Disgust</span>
+              <span class="bar-value" id="bar-value-Disgust">0%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-disgust" id="bar-fill-Disgust" style="width: 0%"></div></div>
+          </div>
+          <div class="emotion-bar-item" data-emotion="Fear">
+            <div class="bar-header">
+              <span class="bar-emoji">😨</span>
+              <span class="bar-label">Fear</span>
+              <span class="bar-value" id="bar-value-Fear">0%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-fear" id="bar-fill-Fear" style="width: 0%"></div></div>
+          </div>
+          <div class="emotion-bar-item" data-emotion="Happy">
+            <div class="bar-header">
+              <span class="bar-emoji">😊</span>
+              <span class="bar-label">Happy</span>
+              <span class="bar-value" id="bar-value-Happy">0%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-happy" id="bar-fill-Happy" style="width: 0%"></div></div>
+          </div>
+          <div class="emotion-bar-item" data-emotion="Sad">
+            <div class="bar-header">
+              <span class="bar-emoji">😢</span>
+              <span class="bar-label">Sad</span>
+              <span class="bar-value" id="bar-value-Sad">0%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-sad" id="bar-fill-Sad" style="width: 0%"></div></div>
+          </div>
+          <div class="emotion-bar-item" data-emotion="Surprise">
+            <div class="bar-header">
+              <span class="bar-emoji">😲</span>
+              <span class="bar-label">Surprise</span>
+              <span class="bar-value" id="bar-value-Surprise">0%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-surprise" id="bar-fill-Surprise" style="width: 0%"></div></div>
+          </div>
+          <div class="emotion-bar-item" data-emotion="Neutral">
+            <div class="bar-header">
+              <span class="bar-emoji">😐</span>
+              <span class="bar-label">Neutral</span>
+              <span class="bar-value" id="bar-value-Neutral">0%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-neutral" id="bar-fill-Neutral" style="width: 0%"></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    
+    <footer>
+      <p>Powered by PyTorch & OpenCV • FER-2013 Model</p>
+    </footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

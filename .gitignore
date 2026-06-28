@@ -1,0 +1,16 @@
+# Environments
+venv/
+env/
+.env
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Mac OS files (if applicable)
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
